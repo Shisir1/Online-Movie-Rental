@@ -1,7 +1,6 @@
-package store.pricing;
+package online_store.pricing;
 
-import store.model.Item;
-import store.model.RewardsPointsStrategy;
+import online_store.model.Item;
 
 public class BookPointsStrategy implements RewardsPointsStrategy {
     @Override

@@ -1,9 +1,10 @@
-package store.model;
+package online_store.reward;
 
-import store.coupon.Transaction;
+import online_store.store.Transaction;
+import online_store.model.ItemCategory;
 
 import java.util.Optional;
 
 public interface RewardStrategy {
-    Optional<ItemCategory> applyReward(Transaction tx);
+    Optional<ItemCategory> applyReward(Transaction tx, ItemCategory category);
 }

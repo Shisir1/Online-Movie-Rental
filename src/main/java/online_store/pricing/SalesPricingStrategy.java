@@ -1,6 +1,6 @@
-package store.model;
+package online_store.pricing;
 
-import java.util.Optional;
+import online_store.model.Item;
 
 public interface SalesPricingStrategy {
     double computePrice(Item item, int quantity);

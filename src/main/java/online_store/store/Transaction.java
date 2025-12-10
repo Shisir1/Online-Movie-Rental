@@ -1,7 +1,7 @@
-package store.coupon;
+package online_store.store;
 
-import store.model.Item;
-import store.model.ItemCategory;
+import online_store.model.Item;
+import online_store.model.ItemCategory;
 
 import java.util.ArrayList;
 import java.util.Date;

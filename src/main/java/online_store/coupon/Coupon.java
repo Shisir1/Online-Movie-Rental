@@ -1,4 +1,4 @@
-package store.model;
+package online_store.coupon;
 
 public interface Coupon {
     //to return new price after discount

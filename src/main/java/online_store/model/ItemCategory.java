@@ -1,4 +1,4 @@
-package store.model;
+package online_store.model;
 
 public enum ItemCategory {
     MOVIE,

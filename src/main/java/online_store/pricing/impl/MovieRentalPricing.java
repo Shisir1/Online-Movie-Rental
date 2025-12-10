@@ -1,7 +1,7 @@
-package store.pricing;
+package online_store.pricing.impl;
 
-import store.model.Item;
-import store.model.RentalPricingStrategy;
+import online_store.model.Item;
+import online_store.pricing.RentalPricingStrategy;
 
 public class MovieRentalPricing implements RentalPricingStrategy {
     @Override

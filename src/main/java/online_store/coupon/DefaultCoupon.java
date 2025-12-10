@@ -1,6 +1,4 @@
-package store.coupon;
-
-import store.model.Coupon;
+package online_store.coupon;
 
 public class DefaultCoupon implements Coupon {
     private final double percentage;

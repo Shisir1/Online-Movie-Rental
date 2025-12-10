@@ -1,6 +1,4 @@
-package store.model;
-
-import store.coupon.Transaction;
+package online_store.store;
 
 import java.util.ArrayList;
 import java.util.Collections;

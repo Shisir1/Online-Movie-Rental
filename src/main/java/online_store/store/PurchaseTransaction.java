@@ -1,6 +1,6 @@
-package store.coupon;
+package online_store.store;
 
-import store.model.Item;
+import online_store.model.Item;
 
 import java.util.Date;
 

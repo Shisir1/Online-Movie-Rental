@@ -1,10 +1,8 @@
-package store.coupon;
+package online_store.store;
 
-import store.model.Item;
-import store.model.ItemCategory;
+import online_store.model.Item;
 
 import java.util.Date;
-import java.util.List;
 
 public class RentalTransaction extends Transaction {
     private final int days;

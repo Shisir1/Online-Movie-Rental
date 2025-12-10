@@ -1,9 +1,6 @@
-package store.pricing;
+package online_store.pricing;
 
-import store.model.ItemCategory;
-import store.model.RentalPricingStrategy;
-import store.model.RewardsPointsStrategy;
-import store.model.SalesPricingStrategy;
+import online_store.model.ItemCategory;
 
 import java.util.EnumMap;
 import java.util.Map;

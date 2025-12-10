@@ -1,9 +1,7 @@
-package store.pricing;
+package online_store.pricing.impl;
 
-import store.model.Item;
-import store.model.SalesPricingStrategy;
-
-import java.util.Optional;
+import online_store.model.Item;
+import online_store.pricing.SalesPricingStrategy;
 
 public class DefaultSalesPricing implements SalesPricingStrategy {
     @Override

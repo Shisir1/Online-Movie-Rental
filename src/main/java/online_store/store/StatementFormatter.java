@@ -1,8 +1,14 @@
-package store.model;
+package online_store.store;
 
-import rental.pricing.BookRentalPricing;
-import store.coupon.*;
-import store.pricing.*;
+import online_store.model.BasicItem;
+import online_store.model.ItemCategory;
+import online_store.pricing.impl.BookRentalPricing;
+import online_store.coupon.*;
+import online_store.pricing.*;
+import online_store.pricing.impl.DefaultSalesPricing;
+import online_store.pricing.impl.GameRentalPricing;
+import online_store.pricing.impl.MovieRentalPricing;
+import online_store.reward.FreePopcornRewardStrategy;
 
 public class StatementFormatter {
 
@@ -22,6 +28,8 @@ public class StatementFormatter {
         store.addItem(new BasicItem(3, "Clean Java Code", ItemCategory.BOOK, 15.0));
         store.addItem(new BasicItem(4, "Regular Popcorn", ItemCategory.POPCORN, 10.0));
 
+        store.registerRewardStrategy(new FreePopcornRewardStrategy(15));
+
         Customer shisir = new Customer(100, "Shisir Humagain", "shisir@gmail.com");
         Customer max = new Customer(101, "Max Tracey", "max@gmail.com");
         store.addCustomer(shisir);
@@ -29,11 +37,12 @@ public class StatementFormatter {
 
         //let's add some transactions for shisir with 10% off coupon and without coupon
         store.rent(shisir.getCustomerId(), 2, 5, 4,  new DefaultCoupon(0.10));
-        store.purchase(shisir.getCustomerId(), 3, 5, null );
+        store.purchase(shisir.getCustomerId(), 3, 11, null );
+        store.purchase(shisir.getCustomerId(), 1, 11,  new DefaultCoupon(0.10));
 
         //let's purchase a book without coupon and rent with coupon
         store.purchase(max.getCustomerId(),4, 3, null);
-        store.rent(max.getCustomerId(), 1, 17, 3, new DefaultCoupon(0.15));
+        store.rent(max.getCustomerId(), 1, 16, 3, new DefaultCoupon(0.15));
 
         //let's print customer summary
         System.out.println("\n--- Statements ---");

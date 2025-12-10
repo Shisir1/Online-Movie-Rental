@@ -1,9 +1,6 @@
-package store.pricing;
+package online_store.pricing;
 
-import store.model.Item;
-import store.model.RewardsPointsStrategy;
-
-import java.util.Optional;
+import online_store.model.Item;
 
 public class MoviePointsStrategy implements RewardsPointsStrategy {
     @Override

@@ -1,7 +1,11 @@
-package store.coupon;
+package online_store.store;
 
-import store.model.*;
-import store.pricing.PricingStrategyRegistry;
+import online_store.coupon.Coupon;
+import online_store.model.*;
+import online_store.pricing.PricingStrategyRegistry;
+import online_store.pricing.RentalPricingStrategy;
+import online_store.pricing.SalesPricingStrategy;
+import online_store.reward.RewardStrategy;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicLong;
@@ -57,7 +61,7 @@ public class Store {
         RentalTransaction tx = new RentalTransaction(txId, item, new Date(),price, points, days);
 
         //Free popcorn reward
-        applyRewards(tx);
+        applyRewards(tx, item.category());
 
         synchronized (this) {transactions.add(tx);}
         customer.addTransaction(tx);
@@ -82,7 +86,7 @@ public class Store {
         PurchaseTransaction tx = new PurchaseTransaction(txId, item, new Date(), price, points, quantity);
 
         //free popcorn reward
-        applyRewards(tx);
+        applyRewards(tx, item.category());
 
         synchronized (this) {transactions.add(tx);}
         customer.addTransaction(tx);
@@ -90,9 +94,9 @@ public class Store {
         return tx;
     }
 
-    private void applyRewards(Transaction transaction) {
+    private void applyRewards(Transaction transaction, ItemCategory category) {
         for (RewardStrategy strategy : rewardStrategies){
-            strategy.applyReward(transaction).ifPresent(rewardItem -> {
+            strategy.applyReward(transaction, category).ifPresent(rewardItem -> {
                 System.out.println("FREE REWARD: " + rewardItem);
                 transaction.addReward(rewardItem);
             });

@@ -1,12 +1,6 @@
-package store;
+package online_store;
 
-import rental.pricing.BookRentalPricing;
-import store.coupon.*;
-import store.model.BasicItem;
-import store.model.Customer;
-import store.model.ItemCategory;
-import store.model.StatementFormatter;
-import store.pricing.*;
+import online_store.store.StatementFormatter;
 
 public class Main {
     public static void main(String[] args) {
